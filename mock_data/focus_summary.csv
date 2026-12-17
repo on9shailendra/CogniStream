@@ -1,0 +1,4 @@
+developer_id,total_sessions,total_coding_minutes,average_coding_minutes,longest_session_minutes,sessions_90_plus
+DEV001,2,195.0,97.5,100,2
+DEV002,2,195.0,97.5,100,2
+DEV003,2,195.0,97.5,100,2

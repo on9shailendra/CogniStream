@@ -1,0 +1,8 @@
+
+polars
+pandas
+requests
+python-dotenv
+fastapi
+uvicorn
+clickhouse-connect
