@@ -10,7 +10,10 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS = [
     "extraction/generate_mock_data.py",
     "processing/clean_events.py",
-    "processing/validate_events.py"
+    "processing/validate_events.py",
+    "analytics/focus_session_analysis.py",
+    "analytics/interruption_analysis.py",
+    "analytics/context_switching_analysis.py"
 ]
 
 def run_pipeline():

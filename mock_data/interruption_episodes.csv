@@ -1,0 +1,4 @@
+episode_id,developer_id,episode_start,episode_end,event_count,event_types,coding_resume_timestamp,recovery_minutes
+INT0002,DEV001,2026-12-20T10:40:00.000000,2026-12-20T10:46:00.000000,3,"message_metadata, notification, task_transition",2026-12-20T10:55:00.000000,15.0
+INT0003,DEV002,2026-12-20T10:50:00.000000,2026-12-20T10:56:00.000000,3,"message_metadata, notification, task_transition",2026-12-20T11:05:00.000000,15.0
+INT0001,DEV003,2026-12-20T11:00:00.000000,2026-12-20T11:06:00.000000,3,"message_metadata, notification, task_transition",2026-12-20T11:15:00.000000,15.0
