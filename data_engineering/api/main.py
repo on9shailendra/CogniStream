@@ -107,3 +107,63 @@ def context_switching_analytics():
         ]
     finally:
         client.close()
+
+@app.get("/api/analytics/developer-comparison")
+def developer_comparison():
+    client = get_client()
+
+    try:
+        result = client.query("""
+            SELECT
+                f.developer_id,
+                f.total_coding_minutes,
+                f.total_focus_sessions,
+                f.average_focus_minutes,
+                f.long_focus_sessions,
+                coalesce(i.interruption_episodes, 0) AS interruption_episodes,
+                coalesce(c.context_transitions, 0) AS context_transitions
+
+            FROM
+            (
+                SELECT
+                    developer_id,
+                    sum(coding_duration_minutes) AS total_coding_minutes,
+                    count() AS total_focus_sessions,
+                    round(avg(coding_duration_minutes), 2) AS average_focus_minutes,
+                    countIf(long_session_90_plus = 1) AS long_focus_sessions
+                FROM focus_sessions
+                GROUP BY developer_id
+            ) AS f
+
+            LEFT JOIN
+            (
+                SELECT
+                    developer_id,
+                    count() AS interruption_episodes
+                FROM interruption_episodes
+                GROUP BY developer_id
+            ) AS i
+            ON f.developer_id = i.developer_id
+
+            LEFT JOIN
+            (
+                SELECT
+                    developer_id,
+                    count() AS context_transitions
+                FROM context_transitions
+                GROUP BY developer_id
+            ) AS c
+            ON f.developer_id = c.developer_id
+
+            ORDER BY f.developer_id
+        """)
+
+        columns = result.column_names
+
+        return [
+            dict(zip(columns, row))
+            for row in result.result_rows
+        ]
+
+    finally:
+        client.close()
